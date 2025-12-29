@@ -2,7 +2,6 @@
 
 namespace App\Service\City;
 
-use App\DTO\CityDataDTO;
 use App\Entity\CityData;
 use App\Exception\CityNotFoundException;
 use App\Interface\City\CityApiAdapterInterface;
@@ -22,18 +21,19 @@ class CityResolver
         $this->cityRepository = $cityRepository;
     }
 
-    public function resolve(string $cityName): CityDataDTO
+    public function resolve(string $cityName): CityData
     {
         $cityData = $this->cityRepository->findByCityName($cityName);
         if ($cityData) {
-            return $cityData->toDTO();
+            return $cityData;
         }
         $cityDataArray = $this->cityApiClient->fetchCityByName($cityName);
         //TODO:: obsługa wyjątków api!!!
         if (sizeof($cityDataArray) == 0) throw new CityNotFoundException($cityName);
         $cityDataDTO = $this->cityApiAdapter->adapt($cityDataArray);
-        $this->cityRepository->save(CityData::fromDTO($cityDataDTO));
-        return $cityDataDTO;
+        $city = CityData::fromDTO($cityDataDTO);
+        $this->cityRepository->save($city);
+        return $city;
     }
 
 }

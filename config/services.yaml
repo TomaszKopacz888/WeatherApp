@@ -1,13 +1,10 @@
 parameters:
 
 services:
-    # default configuration for services in *this* file
     _defaults:
-        autowire: true      # Automatically injects dependencies in your services.
-        autoconfigure: true # Automatically registers your services as commands, event subscribers, etc.
+        autowire: true
+        autoconfigure: true
 
-    # makes classes in src/ available to be used as services
-    # this creates a service per class whose id is the fully-qualified class name
     App\:
         resource: '../src/'
 
@@ -20,7 +17,20 @@ services:
     App\Interface\City\CityRepositoryInterface:
         alias: App\Repository\CityDataRepository
 
+    App\Interface\Weather\WeatherApiClientInterface:
+        alias: App\Service\Weather\WeatherGeocodingApiClient
+
+    App\Interface\Weather\WeatherApiAdapterInterface:
+        alias: App\Service\Weather\WeatherGeocodingAdapter
+
+    App\Interface\Weather\WeatherRepositoryInterface:
+        alias: App\Repository\WeatherDataRepository
+
     App\Service\City\CityGeocodingApiClient:
+        arguments:
+            $apiKey: '%env(OPENWEATHER_KEY)%'
+
+    App\Service\Weather\WeatherGeocodingApiClient:
         arguments:
             $apiKey: '%env(OPENWEATHER_KEY)%'
 
