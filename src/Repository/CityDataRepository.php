@@ -41,7 +41,7 @@ class CityDataRepository extends ServiceEntityRepository implements CityReposito
     //            ->getOneOrNullResult()
     //        ;
     //    }
-    public function findByCityName(string $cityName): ?CityData
+    public function loadByCityName(string $cityName): ?CityData
     {
         return $this->createQueryBuilder('c')
             ->andWhere('c.name = :cityName')
@@ -49,6 +49,11 @@ class CityDataRepository extends ServiceEntityRepository implements CityReposito
             ->getQuery()
             ->getOneOrNullResult();
 
+    }
+
+    public function loadAll():array
+    {
+        return $this->findAll();
     }
 
 

@@ -22,10 +22,10 @@ class WeatherApiController extends AbstractController
     public function getCurrentWeather(string $city): JsonResponse
     {
         try {
-            $city = $this->cityResolver->resolve($city);
+            $city = $this->cityResolver->resolveOne($city);
         }
         catch (\Exception $e) {
-            return new JsonResponse(['exception' => $e->getMessage()], $e->getCode()??500);
+            return new JsonResponse(['exception' => $e->getMessage()]);
         }
         $weather=$this->weatherDataFetcher->fetchWeatherData($city);
         return new JsonResponse($weather);

@@ -1,3 +1,31 @@
 body {
-    background-color: skyblue;
+    background-color: #cfcfcf;
+}
+
+.base-container{
+    width: max-content;
+    margin: auto;
+    padding: 20px;
+}
+
+.cities-weather{
+    margin: auto;
+    padding: 20px;
+    width: max-content;
+}
+
+.city-weather{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.city-form-title{
+    width: max-content;
+    margin: auto;
+}
+
+.title{
+    font-size: 18px;
 }

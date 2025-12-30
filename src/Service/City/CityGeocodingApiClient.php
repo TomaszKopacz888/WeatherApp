@@ -32,13 +32,16 @@ class CityGeocodingApiClient implements CityApiClientInterface
     {
         $response = $this->apiClient->request(
             'GET',
-            'https://api.openweathermap.org/geo.1.0/direct',
+            'https://api.openweathermap.org/geo/1.0/direct',
             [
-                'q' => sprintf('%s,%s', $name, $country),
-                'limit' => 1,
-                'appid' => $this->apiKey,
+                'query' => [
+                    'q' => sprintf('%s,%s', $name, $country),
+                    'limit' => 1,
+                    'appid' => $this->apiKey,
+                ]
             ]
         );
+
         return $response->toArray()[0] ?? [];
     }
 }

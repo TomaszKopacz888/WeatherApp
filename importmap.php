@@ -16,6 +16,15 @@ return [
         'path' => './assets/app.js',
         'entrypoint' => true,
     ],
+    'weather_script' => [
+        'path' => './assets/scripts/weather.js',
+    ],
+    'city_script' => [
+        'path' => './assets/scripts/city.js',
+    ],
+    'city_' => [
+        'path' => './assets/scripts/city.js',
+    ],
     '@hotwired/stimulus' => [
         'version' => '3.2.2',
     ],

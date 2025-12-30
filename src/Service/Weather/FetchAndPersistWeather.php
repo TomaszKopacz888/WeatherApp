@@ -33,7 +33,7 @@ class FetchAndPersistWeather
     {
         $weatherDataArray = $this->client->fetchCurrentWeatherByCity($cityDTO);
         $weatherDTO = $this->adapter->adapt($weatherDataArray);
-        $city = $this->cityRepository->findByCityName($cityDTO->name);
+        $city = $this->cityRepository->loadByCityName($cityDTO->name);
         $weather = WeatherData::fromDTO($weatherDTO, $city);
         $this->weatherRepository->save($weather);
         return $weatherDTO;

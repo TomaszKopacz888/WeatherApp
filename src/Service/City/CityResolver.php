@@ -21,9 +21,9 @@ class CityResolver
         $this->cityRepository = $cityRepository;
     }
 
-    public function resolve(string $cityName): CityData
+    public function resolveOne(string $cityName): CityData
     {
-        $cityData = $this->cityRepository->findByCityName($cityName);
+        $cityData = $this->cityRepository->loadByCityName($cityName);
         if ($cityData) {
             return $cityData;
         }
@@ -34,6 +34,15 @@ class CityResolver
         $city = CityData::fromDTO($cityDataDTO);
         $this->cityRepository->save($city);
         return $city;
+    }
+    public function resolveAll(): array
+    {
+        $cities = $this->cityRepository->findAll();
+        $citiesDataArray = [];
+        foreach ($cities as $city) {
+            $citiesDataArray[]=$this->resolveOne($city->getName());
+        }
+        return $citiesDataArray;
     }
 
 }

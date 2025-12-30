@@ -1,0 +1,25 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}WeatherApp!{% endblock %}
+{% block body %}
+    <div class="base-container">
+        <div id="exceptions"></div>
+        <div class="cities-weather">
+            <div class="title">Pogoda w miastach</div>
+            {% for data in citiesData %}
+                <div class="city-weather">
+                    <div>{{ data.city }}</div>
+                    <div>{{ data.weather.weatherName }}</div>
+                    <div>{{ data.weather.temperature }}</div>
+                    <div>{{ data.weather.feelsLike }}</div>
+                    <div>{{ data.weather.windSpeed }}</div>
+                </div>
+            {% endfor %}
+        </div>
+        <div class="city-form">
+            <div class="city-form-title">Dodaj miasto</div>
+            <input id="addCityInput" type="text"/>
+            <button id="addCity" class="city-form-button">Dodaj</button>
+        </div>
+    </div>
+{% endblock %}

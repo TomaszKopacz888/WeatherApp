@@ -16,7 +16,7 @@ class WeatherGeocodingAdapter implements WeatherApiAdapterInterface
             $data['weather'][0]['description'],
             $data['weather'][0]['icon'],
             $data['main']['temp'],
-            $data['main']['feeks_like'],
+            $data['main']['feels_like'],
             $data['wind']['speed'],
             DateTimeImmutable::createFromFormat('U', $data['sys']['sunrise']),
             DateTimeImmutable::createFromFormat('U', $data['sys']['sunset']),

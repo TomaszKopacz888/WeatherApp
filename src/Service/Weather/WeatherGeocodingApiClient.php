@@ -38,9 +38,11 @@ class WeatherGeocodingApiClient implements WeatherApiClientInterface
             'GET',
             'https://api.openweathermap.org/data/2.5/weather',
             [
-                'lat'=>$cityDataDTO->lat,
-                'lon'=>$cityDataDTO->lon,
-                'appid' => $this->apiKey,
+               'query'=>[
+                   'lat'=>$cityDataDTO->lat,
+                   'lon'=>$cityDataDTO->lon,
+                   'appid' => $this->apiKey,
+               ]
             ]
         );
         return $response->toArray()??[];

@@ -6,6 +6,11 @@ use App\Entity\CityData;
 
 interface CityRepositoryInterface
 {
-    public function findByCityName(string $cityName): ?CityData;
+    public function loadByCityName(string $cityName): ?CityData;
+
+    /**
+     * @return CityData[]
+     */
+    public function loadAll(): array;
     public function save(CityData $cityData): void;
 }
